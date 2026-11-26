@@ -1,89 +1,78 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#101522" />
-    <meta name="description" content="A clean, live weather dashboard powered by Open-Meteo." />
-    <title>Skycast — Weather, at a glance</title>
-    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
-    <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preconnect" href="https://api.open-meteo.com" />
-    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
-    <link rel="stylesheet" href="/styles.css" />
-    <script src="/app.js" defer></script>
-  </head>
-  <body>
-    <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="/" aria-label="Skycast home">
-          <span class="brand-mark" aria-hidden="true">✳</span>
-          <span>skycast</span>
-        </a>
-        <form class="search" id="search-form" role="search">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <label class="sr-only" for="city-search">Search for a city</label>
-          <input id="city-search" name="city" type="search" placeholder="Search a city…" autocomplete="off" />
-          <button class="search-button" type="submit">Search</button>
-        </form>
-        <div class="top-actions">
-          <button class="icon-button" id="location-button" type="button" aria-label="Use my location" title="Use my location">◎</button>
-          <div class="unit-switch" aria-label="Temperature units">
-            <button type="button" class="unit-button active" data-unit="celsius" aria-pressed="true">°C</button>
-            <button type="button" class="unit-button" data-unit="fahrenheit" aria-pressed="false">°F</button>
-          </div>
-        </div>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101114" />
+  <meta name="description" content="Design Roblox models, interfaces, and animations with Zetra Workshop." />
+  <title>Zetra Workshop — Build for Roblox</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Zetra Workshop home"><span class="brand-logo">Z</span><span>ZETRA<span class="brand-sub">WORKSHOP</span></span></a>
+      <div class="side-label">CREATE</div>
+      <nav class="create-nav" aria-label="Asset type">
+        <button class="nav-item active" data-kind="model"><span>⬡</span> 3D Models <kbd>01</kbd></button>
+        <button class="nav-item" data-kind="ui"><span>▣</span> UI Design <kbd>02</kbd></button>
+        <button class="nav-item" data-kind="animation"><span>◉</span> Animations <kbd>03</kbd></button>
+      </nav>
+      <div class="side-divider"></div>
+      <div class="side-label">YOUR WORKSPACE</div>
+      <div class="workspace-card"><span class="workspace-dot"></span><span><strong>My Roblox project</strong><small>Local workspace</small></span><span class="chevron">⌄</span></div>
+      <div class="sidebar-spacer"></div>
+      <div class="connect-card"><div class="connect-icon">⌘</div><strong>Ready for Studio</strong><p>Export Luau scripts and bring them into Roblox Studio.</p><a href="#studio-help">How it works <span>↗</span></a></div>
+      <div class="user-card"><div class="avatar">Z</div><span><strong>Creator</strong><small>Personal workspace</small></span><span class="more">···</span></div>
+    </aside>
 
-      <main>
-        <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
-        <section class="hero-card" aria-labelledby="location-name">
-          <div class="hero-copy">
-            <p class="eyebrow" id="today-label">WEATHER RIGHT NOW</p>
-            <h1 id="location-name">London, United Kingdom</h1>
-            <p class="date-line" id="current-date">Loading local time…</p>
-            <div class="current-temp-row">
-              <span class="current-icon" id="current-icon" aria-hidden="true">⛅</span>
-              <span class="current-temp" id="current-temp">--°</span>
+    <main class="main-area">
+      <header class="topbar"><div class="breadcrumbs"><span>Workspace</span><b>/</b><strong>New creation</strong></div><div class="topbar-right"><span class="local-badge"><i></i> Template mode</span><button class="help-button" id="help-button" aria-label="Help">?</button></div></header>
+      <section class="workspace">
+        <div class="intro"><div class="intro-kicker"><span class="sparkle">✳</span> YOUR ROBLOX CREATION STUDIO</div><h1>Make something<br /><span>players remember.</span></h1><p>Describe what you want to build. Preview it, then export a Luau script for Roblox Studio.</p></div>
+
+        <div class="builder-grid">
+          <section class="prompt-panel" aria-labelledby="prompt-title">
+            <div class="section-top"><div><div class="overline">01 — DESCRIBE IT</div><h2 id="prompt-title">What are we making?</h2></div><span class="kind-pill" id="kind-pill">3D MODEL</span></div>
+            <label class="sr-only" for="prompt-input">Describe your Roblox creation</label>
+            <textarea id="prompt-input" rows="4" placeholder="A legendary ice sword with a glowing blue blade and silver guard…"></textarea>
+            <div class="prompt-footer"><span><span class="text-cursor">✧</span> Be specific about style, colors, and details</span><span id="char-count">0 / 500</span></div>
+            <div class="suggestion-row" id="suggestions">
+              <button class="suggestion" data-prompt="A legendary ice sword with a glowing blue blade and silver guard">✦ Ice sword</button>
+              <button class="suggestion" data-prompt="A cute red potion bottle with a cork and gold label">◈ Potion</button>
+              <button class="suggestion" data-prompt="A cozy wooden cabin with a stone chimney">⌂ Cabin</button>
             </div>
-            <p class="condition" id="current-condition">Getting the latest forecast…</p>
-            <p class="feels-like" id="feels-like">Feels like --°</p>
-          </div>
-          <div class="hero-art" aria-hidden="true">
-            <div class="sun-halo"></div>
-            <div class="sun"></div>
-            <div class="cloud cloud-one"></div>
-            <div class="cloud cloud-two"></div>
-            <div class="star star-one">✦</div>
-            <div class="star star-two">·</div>
-            <div class="star star-three">✧</div>
-          </div>
-          <div class="hero-footer">
-            <div class="mini-stat"><span class="stat-icon">☂</span><span><small>PRECIPITATION</small><strong id="precipitation">--%</strong></span></div>
-            <div class="mini-stat"><span class="stat-icon">≋</span><span><small>WIND</small><strong id="wind-speed">-- km/h</strong></span></div>
-            <div class="mini-stat"><span class="stat-icon">◉</span><span><small>HUMIDITY</small><strong id="humidity">--%</strong></span></div>
-          </div>
+            <div class="settings-row"><label for="style-select">STYLE</label><select id="style-select"><option value="stylized">Stylized</option><option value="classic">Classic Roblox</option><option value="lowpoly">Low poly</option></select><span class="settings-divider"></span><span class="settings-note"><span>✦</span> Luau export included</span></div>
+            <button class="generate-button" id="generate-button"><span class="generate-sparkle">✳</span><span id="generate-label">Create 3D model</span><span class="button-arrow">→</span></button>
+            <p class="generator-note">Local starter generator · No API key needed</p>
+          </section>
+
+          <section class="preview-panel" aria-labelledby="preview-title">
+            <div class="preview-header"><div><div class="overline">02 — LIVE PREVIEW</div><h2 id="preview-title">Your canvas</h2></div><div class="preview-actions"><button class="small-icon" id="reset-preview" title="Reset preview" aria-label="Reset preview">↺</button><button class="view-chip">PREVIEW</button></div></div>
+            <div class="canvas" id="canvas" data-kind="model">
+              <div class="canvas-grid"></div><div class="canvas-glow"></div>
+              <div class="model-preview" id="model-preview" aria-label="3D asset preview"><div class="sword"><div class="sword-blade"></div><div class="sword-guard"></div><div class="sword-grip"></div><div class="sword-pommel"></div></div><div class="preview-shadow"></div></div>
+              <div class="ui-preview" id="ui-preview"><div class="mock-game"><div class="mock-top"><span>✦ QUEST LOG</span><span>×</span></div><div class="mock-title">The Lost Relic</div><div class="mock-copy">Find the ancient artifact<br />hidden beyond the forest.</div><div class="mock-progress"><i></i></div><button>TRACK QUEST</button></div></div>
+              <div class="animation-preview" id="animation-preview"><div class="anim-orbit orbit-a"></div><div class="anim-orbit orbit-b"></div><div class="anim-cube"><span>✦</span></div><div class="anim-label">ANIMATION LOOP</div></div>
+              <div class="canvas-caption"><span class="canvas-dot"></span><span id="preview-caption">Ice Sword · Stylized</span></div><div class="canvas-size">VIEWPORT&nbsp; 01 <span>·</span> 1.0×</div>
+            </div>
+            <div class="preview-footer"><span><span class="ready-dot"></span><span id="preview-status">Ready to create</span></span><button id="download-button" class="download-button" disabled>↓ <span>Export .lua</span></button></div>
+          </section>
+        </div>
+
+        <section class="output-panel" id="output-panel" hidden>
+          <div class="output-heading"><div><div class="overline">03 — YOUR ROBLOX SCRIPT</div><h2 id="output-title">Generated Luau</h2></div><div class="output-actions"><button id="copy-button" class="outline-button">▢ <span>Copy code</span></button><button id="save-button" class="save-button">↓ <span>Download .lua</span></button></div></div>
+          <pre class="code-window"><code id="code-output"></code></pre>
+          <p class="output-hint"><span>ⓘ</span> This creates editable Roblox instances. Open the downloaded script in Studio and review it before running.</p>
         </section>
 
-        <div class="dashboard-grid">
-          <section class="panel hourly-panel" aria-labelledby="hourly-title">
-            <div class="panel-heading">
-              <div><p class="eyebrow">THE NEXT 24 HOURS</p><h2 id="hourly-title">Hourly forecast</h2></div>
-              <span class="heading-mark" aria-hidden="true">↗</span>
-            </div>
-            <div class="hourly-list" id="hourly-list"><div class="loading-line">Loading hourly forecast…</div></div>
-          </section>
-
-          <section class="panel week-panel" aria-labelledby="week-title">
-            <div class="panel-heading">
-              <div><p class="eyebrow">PLAN AHEAD</p><h2 id="week-title">7-day forecast</h2></div>
-              <span class="heading-mark" aria-hidden="true">▤</span>
-            </div>
-            <div class="week-list" id="week-list"><div class="loading-line">Loading weekly forecast…</div></div>
-          </section>
-        </div>
-        <footer class="footer"><span>Forecast data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span><span id="updated-at">Updates when you search</span></footer>
-      </main>
-    </div>
-  </body>
+        <section class="how-section" id="studio-help"><div class="how-heading"><div><div class="overline">FROM IDEA TO STUDIO</div><h2>Three steps. Your game.</h2></div><a href="https://create.roblox.com/docs/studio" target="_blank" rel="noreferrer">Roblox Studio docs ↗</a></div><div class="steps"><article class="step"><span class="step-number">01</span><div class="step-icon">✎</div><h3>Describe your idea</h3><p>Choose models, UI, or animation and tell Zetra what you want.</p></article><article class="step"><span class="step-number">02</span><div class="step-icon">◫</div><h3>Preview & export</h3><p>Check the concept, then download the generated Luau script.</p></article><article class="step"><span class="step-number">03</span><div class="step-icon">⬡</div><h3>Open in Studio</h3><p>Review and run your script in Roblox Studio to create editable instances.</p></article></div></section>
+        <footer class="footer"><span>Made for creators who build worlds.</span><span>ZETRA WORKSHOP <b>·</b> COMMUNITY EDITION</span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
 </html>

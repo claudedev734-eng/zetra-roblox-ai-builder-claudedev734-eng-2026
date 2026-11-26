@@ -1,30 +1,33 @@
-# Skycast Weather Dashboard
+# Zetra Workshop
 
-A responsive, installable weather dashboard built with plain HTML, CSS, and JavaScript. It fetches live forecasts from the public [Open-Meteo API](https://open-meteo.com/) and does not require an API key.
+Zetra Workshop is a responsive, browser-based Roblox creation helper. It lets you describe a basic model, UI, or TweenService animation, preview a concept, and export a Luau starter script to review in Roblox Studio.
 
-## Features
+## Try it
 
-- Current conditions, apparent temperature, humidity, and precipitation
-- 24-hour and 7-day forecasts
-- City search and optional browser geolocation
-- Celsius/Fahrenheit and matching wind/precipitation units
-- Responsive layout with a web app manifest for installation on supported browsers
-- No framework, build step, or API key required
-
-## Run locally
-
-Serve the project directory with any static web server. For example:
+Visit the GitHub Pages site after enabling Pages in **Settings → Pages → Deploy from a branch → `main` / root**. Or run locally:
 
 ```bash
 python -m http.server 8000
 ```
 
-Then visit `http://localhost:8000`. Geolocation requires localhost or HTTPS and browser permission.
+Open `http://localhost:8000`.
 
-## Deploy
+## What works in this edition
 
-This is a static site: publish the repository root with GitHub Pages or any static hosting provider. The API requests go directly from the browser to Open-Meteo. The dashboard credits Open-Meteo in its footer; review the provider's current terms and attribution requirements before redistributing.
+- Select a 3D model, UI design, or animation workflow.
+- Pick an example prompt or enter a short description.
+- Preview the concept in the page.
+- Generate a template-based Luau script, copy it, or download it as `.lua`.
+- Model templates build editable Roblox parts. UI scripts create a basic ScreenGui. Animation scripts use TweenService for a procedural loop.
+- No account, API key, or build step is required.
 
-## Install as an app
+## Use the exported script in Roblox Studio
 
-Deploy over HTTPS, then use your browser's **Install app** or **Add to Home Screen** option. The manifest provides the app name, icon, and standalone display settings. Offline forecasts are not cached.
+1. Download the `.lua` file.
+2. Open it in a text editor and review the generated code.
+3. In Studio, create the appropriate Script or LocalScript. UI and client-side animation scripts need a LocalScript; model creation can run from a server Script or a trusted Studio command workflow.
+4. Paste the code into the script, place it appropriately, and test in a separate place before using it in a published game.
+
+## Important limitations
+
+This is a local template-based starter, not a Claude/AI service and not a ForgeGUI integration. The preview is illustrative, and prompts are mapped to a few editable Roblox part templates; it does not generate arbitrary mesh geometry, uploaded images, real animation assets, or publish anything to Roblox. For custom meshes, images, or rig animation, use ForgeGUI or Roblox's supported creation tools and import/review those assets in Studio. An actual ForgeGUI integration requires a supported API/MCP connection and your own account/credentials. Never put private API keys in this public static site.
