@@ -1,0 +1,10 @@
+{
+  "name": "Skycast Weather Dashboard",
+  "short_name": "Skycast",
+  "description": "Live weather and forecasts, powered by Open-Meteo.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0e121b",
+  "theme_color": "#101522",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
